@@ -1,6 +1,6 @@
 {
   "name": "korean-random-username",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "make random korean username for developers",
   "main": "bin/index.js",
   "repository": {
