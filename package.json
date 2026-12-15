@@ -1,11 +1,34 @@
 {
   "name": "korean-random-username",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "description": "make random korean username for developers",
-  "main": "bin/index.js",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jyy9501/korean-random-username"
+    "url": "git+https://github.com/jyy9501/korean-random-username.git"
   },
   "author": {
     "name": "hero.jo",
@@ -14,11 +37,18 @@
   "keywords": [
     "korean",
     "username",
-    "random"
+    "nickname",
+    "random",
+    "닉네임"
   ],
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/jyy9501/korean-random-username/issues"
   },
-  "homepage": "https://github.com/jyy9501/korean-random-username#readme"
+  "homepage": "https://github.com/jyy9501/korean-random-username#readme",
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
 }
